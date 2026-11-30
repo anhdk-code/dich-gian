@@ -1,5 +1,6 @@
 <title>Dịch Giản</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30.5' fill='%23C9985A' stroke='%232E200F' stroke-width='2'/%3E%3Crect x='17' y='17' width='30' height='30' rx='1.5' fill='%23140E09'/%3E%3Crect x='21.5' y='23.5' width='21' height='5.5' fill='%23F3DCA4'/%3E%3Crect x='21.5' y='35' width='8.6' height='5.5' fill='%23F3DCA4'/%3E%3Crect x='33.9' y='35' width='8.6' height='5.5' fill='%23F3DCA4'/%3E%3C/svg%3E">
 <meta name="description" content="Dịch Giản 易簡: Kinh Dịch đọc theo lối giản dị và có cấu trúc, từ móng lên mái.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +52,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .seal{width:38px;height:38px;border-radius:3px;background:var(--cinnabar);color:var(--on-cinnabar);display:grid;place-items:center;font-family:var(--f-brush);font-weight:700;font-size:23px;line-height:1;box-shadow:inset 0 0 0 2px rgba(246,231,220,.25)}
+.brand .logo{width:42px;height:42px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));transition:transform .6s ease}
+.brand:hover .logo{transform:rotate(-30deg)}
 .brand b{font-family:var(--f-display);font-size:25px;font-weight:700;letter-spacing:.02em}
 .brand small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;margin-top:-2px}
 nav.main{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -298,6 +301,8 @@ footer .leiwen{margin-bottom:40px}
 .titleblock .seal{width:46px;height:46px;font-size:28px;flex:none}
 .titleblock .nm b{font-family:var(--f-display);font-size:25px;font-weight:700;display:block;color:var(--bronze-hi)}
 .colophon{max-width:680px;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:8px 8px}
+.logo-big{width:84px;height:84px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.logo-note{margin-top:12px;font-size:13px;color:var(--ink-soft);font-style:italic;max-width:30em}
 .stamp{display:grid;place-items:center;width:64px;height:64px;padding:6px;border-radius:5px;background:var(--cinnabar);color:var(--on-cinnabar);font-family:var(--f-brush);font-weight:700;font-size:21px;line-height:1.05;writing-mode:vertical-rl;letter-spacing:.06em;transform:rotate(-5deg);box-shadow:inset 0 0 0 3px rgba(246,231,220,.22), 0 6px 16px rgba(0,0,0,.45);opacity:.92}
 .verse{font-size:clamp(40px,6vw,56px);letter-spacing:.16em;margin-top:26px;line-height:1.1}
 .verse-vi{color:var(--ink);font-family:var(--f-display);font-style:italic;font-size:21px;margin-top:10px}
@@ -355,7 +360,19 @@ footer .leiwen{margin-bottom:40px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#trang-chu" aria-label="Dịch Giản, trang chủ">
-      <span class="seal" aria-hidden="true">易</span>
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="lgA-disc" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#F3DCA4"/><stop offset=".42" stop-color="#C9985A"/><stop offset=".78" stop-color="#8A6134"/><stop offset="1" stop-color="#553A1E"/></radialGradient>
+          <linearGradient id="lgA-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E6B8"/><stop offset="1" stop-color="#C4934E"/></linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30.5" fill="url(#lgA-disc)"/>
+        <circle cx="12.5" cy="44" r="4.2" fill="#7F9651" opacity=".55"/><circle cx="49" cy="15" r="2.8" fill="#7F9651" opacity=".5"/><circle cx="52" cy="46" r="2" fill="#7F9651" opacity=".45"/>
+        <circle cx="32" cy="32" r="30.5" fill="none" stroke="#2E200F" stroke-width="1.6"/>
+        <circle cx="32" cy="32" r="25.5" fill="none" stroke="#3A2914" stroke-width=".9" stroke-dasharray="1.6 1.8" opacity=".7"/>
+        <rect x="17" y="17" width="30" height="30" rx="1.5" fill="#140E09" stroke="#2E200F" stroke-width="1.6"/>
+        <rect x="21.5" y="23.5" width="21" height="5.5" rx=".8" fill="url(#lgA-bar)"/>
+        <rect x="21.5" y="35" width="8.6" height="5.5" rx=".8" fill="url(#lgA-bar)"/><rect x="33.9" y="35" width="8.6" height="5.5" rx=".8" fill="url(#lgA-bar)"/>
+      </svg>
       <span><b>Dịch Giản</b><small>易簡 · Kinh Dịch</small></span>
     </a>
     <nav class="main" aria-label="Chuyên mục">
@@ -374,7 +391,20 @@ footer .leiwen{margin-bottom:40px}
 <footer>
   <div class="leiwen" aria-hidden="true"></div>
   <div class="wrap colophon">
-    <span class="stamp" aria-hidden="true">易簡</span>
+    <svg class="logo-big" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <radialGradient id="lgB-disc" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#F3DCA4"/><stop offset=".42" stop-color="#C9985A"/><stop offset=".78" stop-color="#8A6134"/><stop offset="1" stop-color="#553A1E"/></radialGradient>
+        <linearGradient id="lgB-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E6B8"/><stop offset="1" stop-color="#C4934E"/></linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30.5" fill="url(#lgB-disc)"/>
+      <circle cx="12.5" cy="44" r="4.2" fill="#7F9651" opacity=".55"/><circle cx="49" cy="15" r="2.8" fill="#7F9651" opacity=".5"/><circle cx="52" cy="46" r="2" fill="#7F9651" opacity=".45"/>
+      <circle cx="32" cy="32" r="30.5" fill="none" stroke="#2E200F" stroke-width="1.6"/>
+      <circle cx="32" cy="32" r="25.5" fill="none" stroke="#3A2914" stroke-width=".9" stroke-dasharray="1.6 1.8" opacity=".7"/>
+      <rect x="17" y="17" width="30" height="30" rx="1.5" fill="#140E09" stroke="#2E200F" stroke-width="1.6"/>
+      <rect x="21.5" y="23.5" width="21" height="5.5" rx=".8" fill="url(#lgB-bar)"/>
+      <rect x="21.5" y="35" width="8.6" height="5.5" rx=".8" fill="url(#lgB-bar)"/><rect x="33.9" y="35" width="8.6" height="5.5" rx=".8" fill="url(#lgB-bar)"/>
+    </svg>
+    <p class="logo-note">Trời tròn, đất vuông; một vạch liền, một vạch đứt. Chỉ hai nét mà dựng nên cả Kinh Dịch.</p>
     <p class="verse brush bronze-text">生生之謂易</p>
     <p class="verse-vi">Sinh sôi không ngừng, ấy gọi là Dịch. <span>(Hệ Từ thượng, chương 5)</span></p>
     <p class="farewell">Cảm ơn bạn đã ghé thư phòng nhỏ này. Mong mỗi lần ghé, bạn mang về một chữ để ngẫm trong ngày.</p>
