@@ -1,0 +1,1039 @@
+<title>Dịch Giản</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dịch Giản 易簡: Kinh Dịch đọc theo lối giản dị và có cấu trúc, từ móng lên mái.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>
+/* Bố cục: một gian thư phòng thời Thương – Chu. Nền đồng thau sẫm có gỉ xanh rêu,
+   viền lôi văn của đỉnh đồng, cổ văn viết dọc trên thẻ tre, bát quái trên gương đồng.
+   Một giao diện tối duy nhất, có chủ đích. */
+:root{
+  color-scheme:dark;
+  --bg:#17110C; --panel:#221912; --panel-2:#2B2017; --deep:#100B07;
+  --ink:#E8DCC6; --ink-soft:#AE9F86; --line:rgba(184,140,80,.26); --line-strong:rgba(184,140,80,.5);
+  --bronze:#C49A5C; --bronze-hi:#E2C081; --bronze-dk:#7A5631;
+  --moss:#4C5733; --moss-hi:#9AAA6A; --moss-deep:#262D19;
+  --cinnabar:#B0452F; --on-cinnabar:#F6E7DC;
+  --bamboo-ink:#24170C;
+  --f-display:'Cormorant Garamond','Times New Roman',serif;
+  --f-body:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+  --f-han:'Noto Serif TC','Noto Serif SC','Microsoft JhengHei','PMingLiU',serif;
+  --f-brush:'LXGW WenKai TC','Noto Serif TC','KaiTi','DFKai-SB',serif;
+  --maxw:1140px; --radius:4px;
+  --leiwen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 22V2h20v16H6V6h12v8h-8v-4h4' fill='none' stroke='%23a07a45' stroke-width='1.7'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.72;-webkit-font-smoothing:antialiased;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 120% 60% at 50% -10%, rgba(196,154,92,.16), transparent 62%), radial-gradient(ellipse 90% 60% at 50% 115%, rgba(76,87,51,.32), transparent 65%);
+  background-attachment:fixed,fixed}
+::selection{background:var(--moss);color:var(--ink)}
+a{color:var(--bronze-hi);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--moss-hi);outline-offset:3px;border-radius:2px}
+.han{font-family:var(--f-han);font-weight:500}
+.brush{font-family:var(--f-brush)}
+.mono{font-family:var(--f-body);font-size:.74em;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--moss-hi);font-weight:500}
+.leiwen{height:30px;background:var(--leiwen) repeat-x center / 24px 24px;border-block:1px solid var(--line-strong);opacity:.75}
+.bronze-text{background:linear-gradient(180deg,#F3DDA6 0%,#D2A963 38%,#9C6E38 62%,#E0BC7E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--deep)}
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;background:rgba(16,11,7,.9);backdrop-filter:blur(8px)}
+.top::after{content:"";display:block;height:10px;background:var(--leiwen) repeat-x center / 10px 10px;opacity:.55;border-top:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.seal{width:38px;height:38px;border-radius:3px;background:var(--cinnabar);color:var(--on-cinnabar);display:grid;place-items:center;font-family:var(--f-brush);font-weight:700;font-size:23px;line-height:1;box-shadow:inset 0 0 0 2px rgba(246,231,220,.25)}
+.brand b{font-family:var(--f-display);font-size:25px;font-weight:700;letter-spacing:.02em}
+.brand small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;margin-top:-2px}
+nav.main{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.main a{color:var(--ink-soft);text-decoration:none;font-size:15px;font-weight:500;padding:8px 13px;border-radius:3px;white-space:nowrap}
+nav.main a:hover{color:var(--ink);background:rgba(196,154,92,.1)}
+nav.main a[aria-current="page"]{color:var(--bronze-hi);background:rgba(196,154,92,.12);box-shadow:inset 0 -2px 0 var(--bronze)}
+@media (max-width:640px){ .top .wrap{gap:4px;padding-block:8px} nav.main{margin-left:-12px;width:calc(100% + 12px)} }
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:64px 56px}
+.hero h1{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-top:18px}
+.hero h1 .brush{font-size:clamp(76px,11vw,128px);font-weight:700;line-height:1;letter-spacing:.04em}
+.hero h1 .vi{font-size:clamp(40px,5.4vw,60px);font-weight:600;color:var(--ink)}
+.hero .lede{font-size:18.5px;color:var(--ink-soft);max-width:33em;margin-top:22px}
+.quote-line{margin-top:28px;padding-left:18px;border-left:2px solid var(--cinnabar);max-width:34em}
+.quote-line .brush{font-size:24px;letter-spacing:.1em;display:block;color:var(--bronze-hi)}
+.quote-line small{color:var(--ink-soft);font-size:14.5px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:3px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--bronze);color:var(--bronze-hi);background:transparent;transition:transform .15s,background .15s}
+.btn.primary{background:linear-gradient(180deg,#D9B575,#A97C43);color:#1C130A;border-color:#E2C081;box-shadow:0 2px 0 #5A3E1F}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.oracle{margin:0;display:grid;gap:14px;justify-items:center}
+.oracle canvas{width:100%;max-width:400px;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.oracle figcaption{font-size:14px;color:var(--ink-soft);max-width:28em;text-align:center}
+.oracle figcaption .han{color:var(--bronze-hi)}
+
+/* Bamboo slips */
+.slips{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:4px;justify-content:flex-start;padding:4px 0}
+.slip{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--f-brush);font-weight:700;font-size:22px;letter-spacing:.16em;line-height:44px;width:44px;min-height:170px;padding:34px 0;text-align:center;color:var(--bamboo-ink);border-radius:3px;
+  background:
+    linear-gradient(transparent 16px, #3A2613 16px, #3A2613 20px, transparent 20px),
+    linear-gradient(to top, transparent 16px, #3A2613 16px, #3A2613 20px, transparent 20px),
+    linear-gradient(90deg,#86703F 0%,#BDA36A 16%,#D3BC84 48%,#BB9F64 80%,#7B6538 100%);
+  box-shadow:0 3px 8px rgba(0,0,0,.5), inset 0 0 0 1px rgba(0,0,0,.15)}
+.slip-note{font-size:13px;color:var(--ink-soft);margin-top:10px}
+
+/* Hexagram glyph */
+.hx rect{fill:var(--bronze-hi)}
+.hx.soft rect{fill:var(--ink-soft)}
+
+/* Sections */
+section.band{padding-block:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(32px,4vw,46px)}
+.sec-head p{color:var(--ink-soft);max-width:36em}
+
+.today{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:36px;border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(160deg,rgba(43,32,23,.9),rgba(26,19,13,.9));position:relative;text-decoration:none;color:inherit}
+.today::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none;border-radius:2px}
+.today:hover{border-color:var(--bronze)}
+.today .fig{display:flex;gap:28px;align-items:center}
+.today .fig .hx{width:130px;height:auto;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.today .nm .brush{font-size:58px;line-height:1.05;display:block}
+.today .nm b{font-family:var(--f-display);font-size:30px;font-weight:600;display:block}
+.today .nm .mono{color:var(--moss-hi)}
+.today .right{display:grid;gap:14px}
+.today .right p{color:var(--ink-soft);font-size:15.5px}
+
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kl-group{padding-top:40px}
+.kl-group + .kl-group{margin-top:24px}
+.kl-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:12px}
+.kl-head .brush{font-size:64px;line-height:1}
+.kl-head h2{font-size:clamp(28px,3.4vw,38px)}
+.kl-head p{color:var(--ink-soft);font-size:15.5px;max-width:44em;margin-top:4px}
+.kl-count{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--moss-hi);white-space:nowrap}
+.door{padding:28px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(34,25,18,.75);transition:border-color .2s,background .2s}
+.door:hover{background:rgba(43,32,23,.9);border-color:var(--bronze);text-decoration:none}
+.door .brush{font-size:46px;line-height:1}
+.door h3{font-size:29px}
+.door p{color:var(--ink-soft);font-size:15.5px}
+.door .go{margin-top:auto;font-weight:600;font-size:14.5px;color:var(--bronze-hi)}
+
+.posts{display:grid}
+.post{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:28px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.post:last-child{border-bottom:1px solid var(--line)}
+.post:hover h3{color:var(--bronze-hi)}
+.post .brush{font-size:24px;color:var(--moss-hi);letter-spacing:.04em;line-height:1.35}
+.post h3{font-size:28px;transition:color .15s}
+.post p{color:var(--ink-soft);font-size:15.5px;margin-top:6px;max-width:44em}
+.post .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.about .big{font-family:var(--f-brush);font-size:clamp(40px,5.6vw,62px);letter-spacing:.08em;line-height:1.25}
+.about .big small{display:block;font-family:var(--f-body);font-size:14.5px;letter-spacing:0;color:var(--ink-soft);margin-top:12px;-webkit-text-fill-color:var(--ink-soft)}
+.about .txt{display:grid;gap:16px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.facts div{border-top:2px solid var(--bronze);padding-top:10px}
+.facts b{display:block;font-family:var(--f-display);font-size:30px;font-weight:600;color:var(--bronze-hi)}
+.facts span{font-size:13.5px;color:var(--ink-soft)}
+
+/* Inner pages */
+.page-head{padding-block:56px 44px;position:relative;overflow:hidden}
+.page-head::after{content:attr(data-mark);position:absolute;right:max(20px, 6vw);top:50%;transform:translateY(-50%);font-family:var(--f-brush);font-size:clamp(140px,22vw,260px);line-height:1;color:var(--bronze);opacity:.07;pointer-events:none}
+.page-head .wrap{position:relative;z-index:1}
+.page-head h1{font-size:clamp(40px,6vw,66px);margin-top:12px}
+.page-head p{color:var(--ink-soft);font-size:18px;max-width:40em;margin-top:14px}
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:48px 72px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 96px);align-self:start;display:grid;gap:2px}
+.toc button{all:unset;cursor:pointer;font-size:14.5px;color:var(--ink-soft);padding:6px 0 6px 14px;border-left:1px solid var(--line)}
+.toc button:hover{color:var(--bronze-hi);border-left-color:var(--bronze)}
+.toc button:focus-visible{outline:2px solid var(--moss-hi)}
+.prose{max-width:740px;display:grid;gap:18px;min-width:0}
+.prose h2{font-size:38px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:110px}
+.prose h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.prose h2 .mono{display:block;font-size:11.5px;color:var(--moss-hi);letter-spacing:.2em;margin-bottom:8px;font-family:var(--f-body);font-weight:500}
+.prose h3{font-size:27px;margin-top:18px}
+.prose ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.prose strong,.essay strong{color:var(--bronze-hi);font-weight:600}
+.cite{margin:6px 0;padding:22px 26px;background:rgba(16,11,7,.6);border:1px solid var(--line);border-left:3px solid var(--cinnabar);border-radius:0 var(--radius) var(--radius) 0;display:grid;gap:6px}
+.cite .han{font-family:var(--f-brush);font-size:23px;letter-spacing:.08em;line-height:1.6;color:var(--bronze-hi)}
+.cite .src{font-size:11.5px;color:var(--moss-hi);letter-spacing:.14em;text-transform:uppercase}
+.cite .tr{color:var(--ink-soft);font-style:italic}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:rgba(34,25,18,.7);border:1px solid var(--line)}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss-hi);font-weight:500;background:rgba(16,11,7,.6)}
+.tbl td .han{font-size:20px;color:var(--bronze-hi)}
+.tbl .hx{width:34px;height:auto;display:block}
+.tbl td.num{font-variant-numeric:tabular-nums}
+
+.figure{margin:0;background:rgba(16,11,7,.55);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:14px}
+.figure > *{min-width:0}
+.figure figcaption{font-size:14px;color:var(--ink-soft)}
+.figure svg{display:block;width:100%;height:auto}
+.figure .scroll-x svg{min-width:640px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden;justify-self:start}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;font-size:14px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--bronze);color:#1C130A;font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--moss-hi);outline-offset:-2px}
+svg .t{fill:var(--ink);font-family:var(--f-body);font-size:13px}
+svg .ts{fill:var(--ink-soft);font-family:var(--f-body);font-size:10.5px;letter-spacing:.1em}
+svg .th{fill:var(--bronze-hi);font-family:var(--f-brush);font-size:16px}
+svg .stroke{stroke:var(--line-strong);fill:none}
+svg .ink{fill:var(--bronze-hi)} svg .paper{fill:var(--panel)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three div{background:rgba(34,25,18,.75);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.three .brush{font-size:32px;display:block}
+.three b{font-family:var(--f-display);font-size:23px;font-weight:600;display:block}
+.three span{font-size:14.5px;color:var(--ink-soft)}
+
+/* 64 quẻ */
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1px solid var(--line-strong);background:rgba(16,11,7,.6);border-radius:3px;padding:0 12px}
+.search input{all:unset;flex:1;padding:11px 0;font-size:15.5px;color:var(--ink);min-width:0}
+.search input::placeholder{color:var(--ink-soft)}
+.search:focus-within{border-color:var(--bronze)}
+.grid64{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.q{background:rgba(26,19,13,.95);padding:16px 14px 14px;text-decoration:none;color:var(--ink);display:grid;gap:8px;justify-items:start;min-width:0;transition:background .15s}
+.q:hover{background:var(--panel-2);text-decoration:none}
+.q .num{font-size:11.5px;color:var(--moss-hi);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.q .hx{width:52px;height:auto}
+.q .brush{font-size:25px;line-height:1.2;color:var(--ink)}
+.q .nm{font-size:13.5px;color:var(--ink-soft);line-height:1.35}
+.empty{padding:40px;text-align:center;color:var(--ink-soft);background:rgba(34,25,18,.7);border:1px solid var(--line);border-radius:var(--radius)}
+.matrix{border-collapse:collapse;background:rgba(26,19,13,.95);min-width:760px;width:100%}
+.matrix th,.matrix td{border:1px solid var(--line);padding:8px;text-align:center;vertical-align:middle}
+.matrix th{background:rgba(16,11,7,.8);font-weight:500;font-size:13px}
+.matrix th .hx{width:26px;height:auto;display:block;margin:0 auto 4px}
+.matrix th .han{font-size:16px;color:var(--bronze-hi)}
+.matrix td a{display:grid;justify-items:center;gap:4px;text-decoration:none;color:var(--ink);padding:4px}
+.matrix td a:hover{color:var(--bronze-hi)}
+.matrix td .hx{width:30px;height:auto}
+.matrix td small{font-size:11.5px;color:var(--ink-soft)}
+.matrix td .brush{font-size:17px}
+.corner{font-size:10.5px;color:var(--ink-soft);line-height:1.4}
+
+/* Chi tiết quẻ */
+.qhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center}
+.qhead .hx{filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.qhead .brush{font-size:clamp(70px,10vw,108px);line-height:1;font-weight:700}
+.qhead h1{font-size:clamp(36px,5vw,54px);margin-top:10px}
+.qhead .sub{color:var(--ink-soft);font-size:17px;margin-top:6px}
+.qbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;padding-block:44px}
+.hao-chart{background:rgba(16,11,7,.6);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.arrow-col{position:relative;border-right:1px dashed var(--line)}
+.arrow-col span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:10.5px;color:var(--ink-soft);letter-spacing:.16em;text-transform:uppercase}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:stretch}
+.grp + .grp{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.grp-label{border-left:2px solid var(--bronze);padding-left:10px;display:flex;flex-direction:column;justify-content:center;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.grp-label b{color:var(--ink);font-weight:600;font-size:14px}
+.grp-label .brush{font-size:24px;color:var(--bronze-hi)}
+.rows{display:grid;gap:10px}
+.hao{display:grid;grid-template-columns:80px minmax(0,1fr) 84px;gap:12px;align-items:center}
+.hao .hn{display:grid;line-height:1.2}
+.hao .hn .brush{font-size:18px;color:var(--bronze-hi)}
+.hao .hn .mono{color:var(--ink-soft);font-size:10px}
+.bar{display:flex;gap:16%;height:20px}
+.bar i{flex:1;border-radius:2px;background:linear-gradient(180deg,#EED19A 0%,#C39352 42%,#8A6133 70%,#B88A50 100%);box-shadow:0 2px 0 rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,205,.4)}
+.hao .st{font-size:10.5px;color:var(--ink-soft);line-height:1.4;letter-spacing:.04em}
+.hao .st b{color:var(--moss-hi);font-weight:500}
+.hao .st s{text-decoration:none;color:#D27A62}
+.ung{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);grid-column:1/-1;font-size:12px;color:var(--ink-soft);display:flex;gap:16px;flex-wrap:wrap;letter-spacing:.03em}
+.ung b{color:var(--ink);font-weight:500}
+.panel{display:grid;gap:26px;align-content:start}
+.panel .lbl{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--moss-hi);margin-bottom:10px;font-weight:500}
+.panel .vi{font-size:16.5px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.kv div{background:rgba(26,19,13,.95);padding:12px 14px}
+.kv span{display:block;font-size:10.5px;color:var(--moss-hi);letter-spacing:.14em;text-transform:uppercase}
+.kv b{font-weight:600;color:var(--bronze-hi)}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rel a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(26,19,13,.9);text-decoration:none;color:var(--ink)}
+.rel a:hover{border-color:var(--bronze)}
+.rel .hx{width:40px;height:auto}
+.rel small{display:block;font-size:10.5px;color:var(--moss-hi);letter-spacing:.1em;text-transform:uppercase}
+.rel b{font-weight:600;font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding-block:28px 64px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:600}
+
+/* Essay */
+.essay{max-width:720px;margin:0 auto;padding-block:48px 72px;display:grid;gap:18px}
+.essay h3{font-size:29px;margin-top:20px}
+.essay ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.essay .tbl{margin:4px 0}
+.ess-head{max-width:720px;margin:0 auto}
+.ess-head .brush{font-size:34px;letter-spacing:.1em}
+
+/* Bia đồng ở chân trang */
+footer{padding-block:0 calc(32px + env(safe-area-inset-bottom, 0px));margin-top:24px}
+footer .leiwen{margin-bottom:40px}
+.titleblock{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border:1px solid var(--bronze-dk);background:linear-gradient(160deg,#2B2017,#1A130D);box-shadow:inset 0 0 0 4px rgba(16,11,7,.8), inset 0 0 0 5px var(--line)}
+.titleblock > div{padding:12px 16px;border-left:1px solid var(--line);min-width:0}
+.titleblock > div:first-child{border-left:0;grid-row:span 2;display:flex;align-items:center;gap:14px}
+.titleblock > div:nth-child(n+5){border-top:1px solid var(--line)}
+.titleblock > div:nth-child(5){border-left:1px solid var(--line)}
+.titleblock .k{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--moss-hi)}
+.titleblock b{font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.titleblock .seal{width:46px;height:46px;font-size:28px;flex:none}
+.titleblock .nm b{font-family:var(--f-display);font-size:25px;font-weight:700;display:block;color:var(--bronze-hi)}
+.foot-note{margin-top:14px;font-size:13px;color:var(--ink-soft)}
+
+@media (max-width:900px){
+  .hero .wrap,.about,.qbody,.today{grid-template-columns:1fr;gap:36px}
+  .hero .wrap{padding-block:44px 40px}
+  .oracle{order:-1}
+  .oracle canvas{max-width:240px}
+  .doc{grid-template-columns:1fr;gap:24px}
+  .toc{position:static;display:flex;flex-wrap:wrap;gap:6px}
+  .toc button{border:1px solid var(--line);border-radius:3px;padding:5px 10px;font-size:13.5px}
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rel{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section.band{padding-block:52px}
+  .today{padding:24px 20px}
+  .today .fig{gap:18px}
+  .today .fig .hx{width:92px}
+  .today .nm .brush{font-size:46px}
+  .post{grid-template-columns:minmax(0,1fr);gap:4px}
+  .post .tag{order:-1}
+  .post .brush{display:none}
+  .facts,.three,.doors{grid-template-columns:1fr}
+  .kl-head{grid-template-columns:auto minmax(0,1fr);gap:16px}
+  .kl-head .brush{font-size:48px}
+  .kl-count{grid-column:2}
+  .qhead{grid-template-columns:1fr;gap:16px}
+  .titleblock{grid-template-columns:1fr 1fr}
+  .titleblock > div:first-child{grid-column:1/-1;grid-row:auto}
+  .titleblock > div{border-top:1px solid var(--line)}
+  .titleblock > div:first-child{border-top:0}
+  .titleblock > div:nth-child(even){border-left:0}
+  .titleblock > div:nth-child(odd):not(:first-child){border-left:1px solid var(--line)}
+  .hao{grid-template-columns:64px minmax(0,1fr) 70px;gap:8px}
+  .grp{grid-template-columns:minmax(0,1fr)}
+  .grp-label{order:-1;flex-direction:row;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .kv{grid-template-columns:1fr}
+  .slip{font-size:20px;width:40px;line-height:40px}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#trang-chu" aria-label="Dịch Giản, trang chủ">
+      <span class="seal" aria-hidden="true">易</span>
+      <span><b>Dịch Giản</b><small>易簡 · Kinh Dịch</small></span>
+    </a>
+    <nav class="main" aria-label="Chuyên mục">
+      <a href="#trang-chu" data-nav="home">Trang chủ</a>
+      <a href="#nen-tang" data-nav="nen-tang">Nền tảng</a>
+      <a href="#64-que" data-nav="64-que">64 quẻ</a>
+      <a href="#khong-lao" data-nav="khong-lao">Khổng – Lão</a>
+      <a href="#chiem-nghiem" data-nav="chiem-nghiem">Chiêm nghiệm</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="leiwen" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="titleblock" aria-label="Thông tin trang">
+      <div class="nm"><span class="seal" aria-hidden="true">易</span><span><span class="k">Danh xưng</span><b>Dịch Giản 易簡</b></span></div>
+      <div><span class="k">Hạng mục</span><b>Nghiên cứu Kinh Dịch</b></div>
+      <div><span class="k">Loại hồ sơ</span><b>Sổ tay học Dịch</b></div>
+      <div><span class="k">Tỷ lệ</span><b>1 : 64</b></div>
+      <div><span class="k">Thẻ số</span><b id="sheet-no">DG-00</b></div>
+      <div><span class="k">Ngày</span><b id="sheet-date"></b></div>
+      <div><span class="k">Nguồn cổ văn</span><b>Chu Dịch · Thập Dực</b></div>
+    </div>
+    <p class="foot-note">Cổ văn Chu Dịch là văn bản công cộng. Phần giảng giải, bài viết và hình vẽ thuộc về Dịch Giản.</p>
+  </div>
+</footer>
+
+<script src="que-data.js"></script>
+<script src="bai-viet.js"></script>
+<script src="khong-lao.js"></script>
+<script>
+(function(){
+  const BQ = window.BAT_QUAI, BV = window.BAI_VIET, KL = window.KHONG_LAO || [];
+  const KL_GROUPS = [
+    ['khong', 'Khổng Tử và Dịch', '儒', 'Khổng Tử đọc Dịch để tìm đức nghĩa, và mười cánh của Khổng môn đã biến một cuốn sách bói thành sách triết.'],
+    ['lao', 'Lão Tử và Dịch', '道', 'Đạo Đức Kinh không nhắc đến quẻ nào, nhưng nói cùng một ngôn ngữ với Kinh Dịch: âm dương, trở lại, mềm thắng cứng, biết đủ biết dừng.'],
+    ['hop', 'Nơi hai dòng gặp nhau', '合', 'Những con người và văn bản nơi Nho và Đạo hòa vào nhau qua Kinh Dịch, từ Sử Ký đến Tống Nho.']
+  ];
+  const postRow = (p, prefix) => `
+      <a class="post" href="#${prefix}-${p.slug}">
+        <span class="brush">${esc(p.han)}</span>
+        <span><h3>${esc(p.title)}</h3><p>${esc(p.lead)}</p></span>
+        <span class="tag">${esc(p.tag)}</span>
+      </a>`;
+  const app = document.getElementById('app');
+  const ORDER_TT = ['qian','dui','li','zhen','xun','kan','gen','kun'];
+
+  /* ---------- Dữ liệu 64 quẻ ---------- */
+  const QUE = window.QUE.map((r, i) => {
+    const [up, lo, zh, ten, y, quai, tuong, daiY, ung] = r;
+    const U = BQ[up], L = BQ[lo];
+    const name = up === lo ? 'Thuần ' + ten : `${U.tuong} ${L.tuong} ${ten}`;
+    return { n: i + 1, up, lo, zh, ten, name, y, quai, tuong, daiY, ung, lines: [...L.lines, ...U.lines] };
+  });
+  const byLines = {}; QUE.forEach(q => byLines[q.lines.join('')] = q);
+  const byPair = {};  QUE.forEach(q => byPair[q.up + '-' + q.lo] = q);
+
+  /* ---------- Tiện ích ---------- */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+  const rng = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  function hexSVG(lines, { w = 96, bar = 10, gap = 7, cls = '' } = {}) {
+    const n = lines.length, H = n * bar + (n - 1) * gap;
+    let r = '';
+    for (let i = 0; i < n; i++) {
+      const y = (n - 1 - i) * (bar + gap);
+      if (lines[i]) r += `<rect x="0" y="${y}" width="${w}" height="${bar}" rx="1"/>`;
+      else { const g = w * 0.18, s = (w - g) / 2; r += `<rect x="0" y="${y}" width="${s}" height="${bar}" rx="1"/><rect x="${s + g}" y="${y}" width="${s}" height="${bar}" rx="1"/>`; }
+    }
+    return `<svg class="hx ${cls}" viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" aria-hidden="true">${r}</svg>`;
+  }
+  const triSVG = (key, o = {}) => hexSVG(BQ[key].lines, Object.assign({ w: 60, bar: 9, gap: 7 }, o));
+
+  /* Cổ văn viết dọc trên thẻ tre, đọc từ phải sang trái, bỏ dấu câu như thẻ tre xưa */
+  function slips(text) {
+    const segs = String(text).match(/[^，。；？：、]+[，。；？：、]?/g) || [text];
+    return `<div class="slips" lang="zh-Hant" aria-label="${esc(text)}">${segs.map(s => `<span class="slip" aria-hidden="true">${s.replace(/[，。；？：、]/g, '')}</span>`).join('')}</div>`;
+  }
+
+  function dailyQue() {
+    const d = new Date();
+    const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return QUE[((day * 37) % 64 + 64) % 64];
+  }
+  function setSheet(code) { document.getElementById('sheet-no').textContent = code; }
+
+  /* ---------- Nền đồng thau: vân gỉ xanh rêu, sinh bằng canvas ---------- */
+  function bronzeTexture() {
+    try {
+      const s = 420, cv = document.createElement('canvas'); cv.width = cv.height = s;
+      const c = cv.getContext('2d'), r = rng(11);
+      for (let i = 0; i < 34; i++) {
+        const x = r() * s, y = r() * s, rad = 24 + r() * 90, green = r() < .62;
+        for (const ox of [-s, 0, s]) for (const oy of [-s, 0, s]) {
+          const g = c.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
+          g.addColorStop(0, green ? 'rgba(98,118,64,.13)' : 'rgba(190,140,80,.08)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(x + ox, y + oy, rad, 0, Math.PI * 2); c.fill();
+        }
+      }
+      for (let i = 0; i < 4200; i++) {
+        c.fillStyle = r() < .45 ? `rgba(255,224,170,${r() * .06})` : `rgba(0,0,0,${r() * .22})`;
+        c.fillRect(r() * s, r() * s, r() < .1 ? 2 : 1, 1);
+      }
+      document.body.style.backgroundImage += `, url(${cv.toDataURL('image/png')})`;
+      document.body.style.backgroundAttachment = 'fixed, fixed, scroll';
+    } catch (e) {}
+  }
+
+  /* ---------- Mai rùa bói thời Thương (giáp cốt), vẽ bằng canvas ---------- */
+  function drawShell(cv) {
+    if (!cv || !cv.getContext) return;
+    const maxW = window.innerWidth <= 900 ? 240 : 380;
+    const W = Math.max(200, Math.min(maxW, cv.parentElement.clientWidth || 360)), H = W * 1.42;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; cv.style.width = W + 'px';
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    const r = rng(1130), cx = W / 2, cy = H / 2, w = W * .42, h = H * .47;
+    const P = (dx, dy, s) => [cx + s * dx * w, cy + dy * h];
+    const segs = [[[.50,-1],[.86,-.90],[.92,-.58]], [[.97,-.30],[.86,-.10],[.88,.18]], [[.92,.52],[.70,.94],[.22,1]], [[.12,.98],[.05,.93],[0,.91]]];
+    const path = () => {
+      c.beginPath(); c.moveTo(...P(0, -1, 1));
+      segs.forEach(([a, b, e]) => c.bezierCurveTo(...P(a[0], a[1], 1), ...P(b[0], b[1], 1), ...P(e[0], e[1], 1)));
+      const pts = [[0,-1], ...segs.map(s => s[2])];
+      for (let i = segs.length - 1; i >= 0; i--) { const [a, b] = segs[i], e = pts[i]; c.bezierCurveTo(...P(b[0], b[1], -1), ...P(a[0], a[1], -1), ...P(e[0], e[1], -1)); }
+      c.closePath();
+    };
+    // thân mai
+    path();
+    const g = c.createRadialGradient(cx, cy - h * .25, w * .1, cx, cy, h * 1.05);
+    g.addColorStop(0, '#DCC79C'); g.addColorStop(.55, '#B89A68'); g.addColorStop(1, '#6E5434');
+    c.fillStyle = g; c.fill();
+    c.save(); path(); c.clip();
+    // vân xương
+    for (let i = 0; i < 2600; i++) { c.fillStyle = r() < .5 ? `rgba(90,60,30,${r() * .18})` : `rgba(255,240,210,${r() * .14})`; c.fillRect(cx - w + r() * w * 2, cy - h + r() * h * 2, 1 + r() * 1.5, 1); }
+    for (let i = 0; i < 14; i++) { const x = cx - w + r() * w * 2, y = cy - h + r() * h * 2, rad = 10 + r() * 40; const gg = c.createRadialGradient(x, y, 0, x, y, rad); gg.addColorStop(0, 'rgba(110,80,40,.16)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gg; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+    // đường ranh các tấm vảy
+    c.strokeStyle = 'rgba(72,46,22,.55)'; c.lineWidth = 1.3;
+    c.beginPath(); c.moveTo(cx, cy - h); for (let y = -1; y <= .92; y += .04) c.lineTo(cx + (r() - .5) * 2.2, cy + y * h); c.stroke();
+    [-.64, -.30, .10, .46, .76].forEach(yy => {
+      [1, -1].forEach(s => { c.beginPath(); c.moveTo(cx, cy + yy * h); c.quadraticCurveTo(cx + s * w * .5, cy + yy * h + h * .03, cx + s * w * 1.05, cy + yy * h + h * (yy < 0 ? .08 : -.02)); c.stroke(); });
+    });
+    // lỗ khoan, vết hơ lửa và vết nứt hình 卜
+    const crack = (x, y, dx, dy, len) => {
+      c.beginPath(); c.moveTo(x, y); let px = x, py = y;
+      const n = Math.max(4, Math.round(len / 4));
+      for (let i = 1; i <= n; i++) { px = x + dx * len * i / n + (r() - .5) * 2.4; py = y + dy * len * i / n + (r() - .5) * 2.4; c.lineTo(px, py); }
+      c.stroke();
+    };
+    for (let row = 0; row < 11; row++) {
+      const yy = -.74 + row * .145;
+      [1, -1].forEach(s => {
+        [.30, .62].forEach((xx, k) => {
+          if ((row === 0 && k === 1) || r() < .45) return;
+          const [x, y] = P(xx + (r() - .5) * .05, yy + (r() - .5) * .03, s);
+          path(); if (!c.isPointInPath(x * dpr, y * dpr) || !c.isPointInPath((x - s * 14) * dpr, y * dpr)) return;
+          c.fillStyle = 'rgba(58,34,14,.78)'; c.beginPath(); c.ellipse(x, y, 3.2, 8.5, 0, 0, Math.PI * 2); c.fill();
+          const bx = x - s * 6.5, burn = c.createRadialGradient(bx, y, 0, bx, y, 7.5);
+          burn.addColorStop(0, 'rgba(20,10,4,.95)'); burn.addColorStop(.6, 'rgba(50,28,10,.6)'); burn.addColorStop(1, 'rgba(60,35,15,0)');
+          c.fillStyle = burn; c.beginPath(); c.arc(bx, y, 7.5, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = 'rgba(30,16,6,.9)'; c.lineWidth = 1.25;
+          crack(x, y - 9, 0, -1, 6 + r() * 6); crack(x, y + 9, 0, 1, 6 + r() * 8);
+          crack(x, y - 2 + (r() - .5) * 6, -s * (0.9 + r() * .2), (r() - .5) * .5, 14 + r() * 18);
+        });
+      });
+    }
+    // khắc chữ giáp cốt (bốc từ)
+    c.fillStyle = 'rgba(62,36,16,.62)';
+    c.font = `${Math.round(W / 26)}px "Noto Serif TC", serif`; c.textAlign = 'center';
+    const cols = [['癸','巳','卜','貞'], ['旬','亡','禍'], ['王','占','曰','吉'], ['丙','辰','卜'], ['今','日','雨']];
+    const spots = [[.16,-.56],[-.16,-.56],[.46,-.05],[-.46,.25],[.18,.56]];
+    const lh = W / 22;
+    cols.forEach((col, i) => { const [x, y] = P(Math.abs(spots[i][0]), spots[i][1], Math.sign(spots[i][0])); col.forEach((ch, j) => c.fillText(ch, x, y + j * lh)); });
+    c.restore();
+    // viền mai sạm
+    path(); c.strokeStyle = 'rgba(52,32,14,.9)'; c.lineWidth = 2.4; c.stroke();
+    c.save(); path(); c.clip(); c.shadowColor = 'rgba(40,22,8,.75)'; c.shadowBlur = 22; c.lineWidth = 10; c.strokeStyle = 'rgba(40,22,8,.35)'; path(); c.stroke(); c.restore();
+  }
+
+  /* ---------- Trang chủ ---------- */
+  function viewHome() {
+    const q = dailyQue();
+    const posts = BV.map(p => `
+      <a class="post" href="#bai-${p.slug}">
+        <span class="brush">${esc(p.han)}</span>
+        <span><h3>${esc(p.title)}</h3><p>${esc(p.lead)}</p></span>
+        <span class="tag">${esc(p.tag)}</span>
+      </a>`).join('');
+    app.innerHTML = `
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Chu Dịch · Tây Chu, khoảng ba nghìn năm trước</p>
+          <h1><span class="brush bronze-text">易簡</span><span class="vi">Dịch Giản</span></h1>
+          <p class="lede">Thời Ân Thương, người xưa hơ lửa trên mai rùa và đếm cỏ thi để hỏi trời đất. Từ những vết nứt ấy, Kinh Dịch ra đời. Ở đây, Kinh Dịch được đọc giản dị và có cấu trúc, như đọc một công trình từ móng lên mái.</p>
+          <div class="quote-line">
+            <span class="brush">易簡而天下之理得矣</span>
+            <small>Dễ và giản dị thì nắm được lẽ của thiên hạ. (Hệ Từ thượng, chương 1)</small>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="#nen-tang">Bắt đầu từ nền tảng</a>
+            <a class="btn" href="#64-que">Tra cứu 64 quẻ</a>
+          </div>
+        </div>
+        <figure class="oracle">
+          <canvas id="shell" role="img" aria-label="Mai rùa bói thời Thương với các lỗ khoan, vết hơ lửa, vết nứt và chữ giáp cốt"></canvas>
+          <figcaption>Mai rùa bói thời Thương. Thầy bói khoét lỗ, hơ lửa rồi đọc vết nứt. Chữ <span class="han">卜</span> (bốc, nghĩa là bói) chính là hình vết nứt ấy.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="leiwen" aria-hidden="true"></div>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head"><h2>Quẻ chiêm nghiệm hôm nay</h2><p>Mỗi ngày một quẻ để suy ngẫm. Đây không phải quẻ bói, mà là một câu hỏi để mang theo trong ngày.</p></div>
+        <a class="today" href="#que-${q.n}" aria-label="Xem quẻ ${esc(q.name)}">
+          <div class="fig">
+            ${hexSVG(q.lines, { w: 130, bar: 13, gap: 10 })}
+            <div class="nm"><span class="brush bronze-text">${q.zh}</span><b>${esc(q.name)}</b><span class="mono">Quẻ ${pad(q.n)} · ${esc(q.y)}</span></div>
+          </div>
+          <div class="right">
+            ${slips(q.tuong)}
+            <p>${esc(q.ung)}</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head"><h2>Ba lối vào</h2><p>Người mới nên đi theo thứ tự từ trái sang phải. Người đã đọc Dịch có thể vào thẳng phần tra cứu.</p></div>
+        <div class="doors">
+          <a class="door" href="#nen-tang"><span class="brush bronze-text">太極</span><h3>Nền tảng</h3><p>Ba nghĩa của chữ Dịch, Thái cực sinh Bát quái, cấu trúc sáu hào, ngũ hành và Thập Dực.</p><span class="go">Đọc phần nền tảng →</span></a>
+          <a class="door" href="#64-que"><span class="brush bronze-text">六十四</span><h3>64 quẻ</h3><p>Mỗi quẻ có quái từ và Đại Tượng trên thẻ tre, lời giảng, phân tích vị trí hào và các quẻ liên hệ.</p><span class="go">Mở bảng tra cứu →</span></a>
+          <a class="door" href="#khong-lao"><span class="brush bronze-text">儒道</span><h3>Khổng – Lão</h3><p>Hai mươi bài về cách Khổng Tử, Lão Tử và những người kế thừa họ đọc Kinh Dịch.</p><span class="go">Vào chuyên mục →</span></a>
+          <a class="door" href="#chiem-nghiem"><span class="brush bronze-text">觀</span><h3>Chiêm nghiệm</h3><p>Ghi chép về Dịch trong việc xây dựng, trong gia đình, tiền bạc và lối sống tối giản.</p><span class="go">Đọc bài viết →</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="leiwen" aria-hidden="true"></div>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head"><h2>Khổng – Lão với Kinh Dịch</h2><a href="#khong-lao">Xem đủ ${KL.length} bài →</a></div>
+        <div class="posts">${KL_GROUPS.map(g => KL.find(p => p.group === g[0])).filter(Boolean).map(p => postRow(p, 'kl')).join('')}</div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head"><h2>Bài chiêm nghiệm</h2><a href="#chiem-nghiem">Tất cả bài viết →</a></div>
+        <div class="posts">${posts}</div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap about">
+        <p class="big bronze-text">居則觀其象<br>而玩其辭<small>Lúc ở yên thì ngắm tượng của quẻ mà nghiền ngẫm lời. (Hệ Từ thượng, chương 2)</small></p>
+        <div class="txt">
+          <p class="eyebrow">Về trang này</p>
+          <p>Dịch Giản đọc Kinh Dịch theo lối tư duy có cấu trúc: xem mỗi quẻ như một kết cấu, tìm cấu trúc trước rồi mới tìm ý nghĩa. Kinh Dịch ở đây là cách đọc những điều mà phương trình không ghi lại: thời điểm, vị trí, và sự cân bằng.</p>
+          <p>Trang được giữ ở mức giản dị nhất: ít chữ, không thần bí, không bói toán. Đây là sổ tay cho những ai muốn hiểu Kinh Dịch một cách nghiêm túc và đem nó vào đời sống thường ngày: công việc, gia đình, tiền bạc.</p>
+          <div class="facts">
+            <div><b>64</b><span>quẻ có cổ văn và lời giảng</span></div>
+            <div><b>384</b><span>hào được phân tích vị trí</span></div>
+            <div><b>${KL.length + BV.length}</b><span>bài viết chuyên sâu</span></div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+    const cv = document.getElementById('shell');
+    drawShell(cv);
+    if (document.fonts && document.fonts.load) document.fonts.load('16px "Noto Serif TC"', '癸巳卜貞').then(() => drawShell(cv)).catch(() => {});
+    setSheet('DG-00');
+  }
+
+  /* ---------- Nền tảng ---------- */
+  function treeSVG() {
+    const W = 760, ys = [36, 118, 200, 292];
+    let s = `<svg viewBox="0 0 ${W} 360" role="img" aria-label="Sơ đồ Thái cực sinh Lưỡng nghi, Tứ tượng, Bát quái">`;
+    const pos = (lvl, i) => (i + 0.5) * W / Math.pow(2, lvl);
+    for (let lvl = 1; lvl <= 3; lvl++) {
+      const cnt = Math.pow(2, lvl);
+      for (let i = 0; i < cnt; i++) {
+        const px = pos(lvl - 1, Math.floor(i / 2)), x = pos(lvl, i);
+        s += `<path class="stroke" d="M${px} ${ys[lvl - 1] + (lvl === 1 ? 18 : 30)} C ${px} ${ys[lvl] - 30}, ${x} ${ys[lvl - 1] + 40}, ${x} ${ys[lvl] - 14}"/>`;
+      }
+    }
+    s += `<circle cx="${W / 2}" cy="${ys[0]}" r="18" class="paper" style="stroke:var(--bronze)"/><text x="${W / 2}" y="${ys[0] + 6}" text-anchor="middle" class="th" style="font-size:16px">極</text>`;
+    s += `<text x="${W / 2 + 28}" y="${ys[0] + 5}" class="t">Thái cực 太極</text>`;
+    const labels = [null, ['Dương 陽', 'Âm 陰'], ['Thái dương', 'Thiếu âm', 'Thiếu dương', 'Thái âm'], ORDER_TT.map(k => BQ[k].vi + ' ' + BQ[k].zh)];
+    for (let lvl = 1; lvl <= 3; lvl++) {
+      const cnt = Math.pow(2, lvl), bw = lvl === 3 ? 44 : 52, bar = 7, gap = 6;
+      for (let i = 0; i < cnt; i++) {
+        const x = pos(lvl, i), lines = [];
+        for (let k = 0; k < lvl; k++) lines.push(((i >> (lvl - 1 - k)) & 1) ? 0 : 1);
+        const H = lvl * bar + (lvl - 1) * gap, top = ys[lvl] - H / 2;
+        for (let k = 0; k < lvl; k++) {
+          const y = top + (lvl - 1 - k) * (bar + gap);
+          if (lines[k]) s += `<rect class="ink" x="${x - bw / 2}" y="${y}" width="${bw}" height="${bar}" rx="1"/>`;
+          else { const g = bw * .2, w2 = (bw - g) / 2; s += `<rect class="ink" x="${x - bw / 2}" y="${y}" width="${w2}" height="${bar}" rx="1"/><rect class="ink" x="${x - bw / 2 + w2 + g}" y="${y}" width="${w2}" height="${bar}" rx="1"/>`; }
+        }
+        s += `<text x="${x}" y="${top + H + 18}" text-anchor="middle" class="t">${labels[lvl][i]}</text>`;
+      }
+    }
+    s += `<text x="8" y="${ys[1] + 4}" class="ts">LƯỠNG NGHI</text><text x="8" y="${ys[2] + 4}" class="ts">TỨ TƯỢNG</text><text x="8" y="${ys[3] - 40}" class="ts">BÁT QUÁI</text>`;
+    return s + '</svg>';
+  }
+
+  /* Bát quái đúc trên lưng một chiếc gương đồng */
+  function baguaSVG(mode) {
+    const order = mode === 'tt'
+      ? ['qian','xun','kan','gen','kun','zhen','li','dui']
+      : ['li','kun','dui','qian','kan','gen','zhen','xun'];
+    const dirs = ['Nam','Tây Nam','Tây','Tây Bắc','Bắc','Đông Bắc','Đông','Đông Nam'];
+    const C = 210, RM = 140, R = 100, RL = 174, r = rng(64);
+    let s = `<svg viewBox="0 0 420 420" role="img" aria-label="${mode === 'tt' ? 'Tiên thiên' : 'Hậu thiên'} bát quái trên gương đồng">
+      <defs>
+        <radialGradient id="mirror-g" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#C29D62"/><stop offset=".55" stop-color="#94703F"/><stop offset=".9" stop-color="#5E4325"/><stop offset="1" stop-color="#3E2C18"/></radialGradient>
+        <radialGradient id="patina-g"><stop offset="0" stop-color="#7E9550" stop-opacity=".55"/><stop offset="1" stop-color="#4C5733" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="${C}" cy="${C}" r="${RM + 6}" fill="#2A1D10"/>
+      <circle cx="${C}" cy="${C}" r="${RM}" fill="url(#mirror-g)"/>`;
+    for (let i = 0; i < 16; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * (RM - 12), rr = 8 + r() * 26; s += `<circle cx="${(C + d * Math.cos(a)).toFixed(1)}" cy="${(C + d * Math.sin(a)).toFixed(1)}" r="${rr.toFixed(1)}" fill="url(#patina-g)"/>`; }
+    s += `<circle cx="${C}" cy="${C}" r="${RM - 10}" fill="none" stroke="#3A2914" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="${C}" cy="${C}" r="${R - 30}" fill="none" stroke="#3A2914" stroke-width="1"/>`;
+    order.forEach((k, i) => {
+      const a = -90 + i * 45, rad = a * Math.PI / 180;
+      const x = C + R * Math.cos(rad), y = C + R * Math.sin(rad);
+      const lines = BQ[k].lines, bw = 44, bar = 6, gap = 5, H = 3 * bar + 2 * gap;
+      let g = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a + 90})" fill="#2A1A0C">`;
+      for (let j = 0; j < 3; j++) {
+        const yy = -H / 2 + (2 - j) * (bar + gap);
+        if (lines[j]) g += `<rect x="${-bw / 2}" y="${yy}" width="${bw}" height="${bar}"/>`;
+        else g += `<rect x="${-bw / 2}" y="${yy}" width="${bw * .4}" height="${bar}"/><rect x="${bw * .1}" y="${yy}" width="${bw * .4}" height="${bar}"/>`;
+      }
+      s += g + '</g>';
+      const lx = C + RL * Math.cos(rad), ly = C + RL * Math.sin(rad);
+      s += `<text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="middle" class="t" style="font-weight:600">${BQ[k].vi} ${BQ[k].zh}</text>`;
+      s += `<text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="middle" class="ts">${mode === 'tt' ? 'SỐ ' + BQ[k].tt : dirs[i].toUpperCase()}</text>`;
+    });
+    const t = 34;
+    s += `<g transform="translate(${C} ${C})"><circle r="${t}" fill="#E8D3A4" stroke="#2A1A0C" stroke-width="1.5"/>
+      <path fill="#2A1A0C" d="M0 ${-t} A ${t} ${t} 0 0 1 0 ${t} A ${t / 2} ${t / 2} 0 0 1 0 0 A ${t / 2} ${t / 2} 0 0 0 0 ${-t} Z"/>
+      <circle cy="${-t / 2}" r="${t / 7}" fill="#2A1A0C"/><circle cy="${t / 2}" r="${t / 7}" fill="#E8D3A4"/></g>`;
+    return s + '</svg>';
+  }
+
+  function wuxingSVG() {
+    const C = { x: 210, y: 200 }, R = 130, nr = 36;
+    const els = [['Hỏa','火'],['Thổ','土'],['Kim','金'],['Thủy','水'],['Mộc','木']];
+    const P = els.map((e, i) => { const a = (-90 + i * 72) * Math.PI / 180; return { x: C.x + R * Math.cos(a), y: C.y + R * Math.sin(a), a }; });
+    let s = `<svg viewBox="0 0 420 410" role="img" aria-label="Ngũ hành tương sinh, tương khắc">
+      <defs>
+        <marker id="mk-sinh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--moss-hi)"/></marker>
+        <marker id="mk-khac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--cinnabar)"/></marker>
+      </defs>`;
+    for (let i = 0; i < 5; i++) {
+      const a1 = P[i].a + 0.30, a2 = P[(i + 1) % 5].a - 0.30;
+      const x1 = C.x + R * Math.cos(a1), y1 = C.y + R * Math.sin(a1), x2 = C.x + R * Math.cos(a2), y2 = C.y + R * Math.sin(a2);
+      s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" style="fill:none;stroke:var(--moss-hi);stroke-width:2" marker-end="url(#mk-sinh)"/>`;
+    }
+    for (let i = 0; i < 5; i++) {
+      const A = P[i], B = P[(i + 2) % 5], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      s += `<line x1="${(A.x + ux * (nr + 4)).toFixed(1)}" y1="${(A.y + uy * (nr + 4)).toFixed(1)}" x2="${(B.x - ux * (nr + 6)).toFixed(1)}" y2="${(B.y - uy * (nr + 6)).toFixed(1)}" style="stroke:var(--cinnabar);stroke-width:1.5;stroke-dasharray:5 4" marker-end="url(#mk-khac)"/>`;
+    }
+    P.forEach((p, i) => {
+      s += `<circle cx="${p.x}" cy="${p.y}" r="${nr}" class="paper" style="stroke:var(--bronze);stroke-width:1.5"/>
+        <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" class="th" style="font-size:22px">${els[i][1]}</text>
+        <text x="${p.x}" y="${p.y + 20}" text-anchor="middle" class="ts">${els[i][0].toUpperCase()}</text>`;
+    });
+    return s + '</svg>';
+  }
+
+  function viewBasics() {
+    const triRows = ORDER_TT.map(k => { const t = BQ[k]; return `<tr>
+      <td>${triSVG(k, { w: 34, bar: 6, gap: 5 })}</td>
+      <td><span class="han">${t.zh}</span> ${t.vi}</td>
+      <td>${t.tuong} <span class="han" style="font-size:16px">${t.tuongZh}</span> · ${t.nghia}</td>
+      <td>${t.tinh}</td><td>${t.gd}</td><td>${t.hanh}</td><td class="num">${t.tt}</td><td>${t.ht}</td></tr>`; }).join('');
+    const sections = [
+      ['ba-nghia', 'Ba nghĩa của chữ Dịch'], ['thai-cuc', 'Từ Thái cực đến Bát quái'], ['bat-quai', 'Bát quái'],
+      ['sau-hao', 'Cấu trúc sáu hào'], ['ngu-hanh', 'Ngũ hành'], ['thu-tu', 'Thứ tự 64 quẻ'], ['thap-duc', 'Thập Dực']
+    ];
+    app.innerHTML = `
+    <div class="page-head" data-mark="基"><div class="wrap">
+      <p class="eyebrow">Phần I · Nền tảng</p>
+      <h1>Nền móng của Kinh Dịch</h1>
+      <p>Trước khi đọc một quẻ, cần biết nó được dựng từ những cấu kiện nào. Phần này đi từ khái niệm đơn giản nhất là một vạch liền và một vạch đứt, đến hệ thống 64 quẻ.</p>
+    </div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap doc">
+      <nav class="toc" aria-label="Mục lục">${sections.map(([id, t]) => `<button type="button" data-goto="${id}">${t}</button>`).join('')}</nav>
+      <article class="prose">
+        <h2 id="ba-nghia"><span class="mono">01 · Khái niệm</span>Ba nghĩa của chữ Dịch</h2>
+        <p>Các nhà chú giải đời Hán (Trịnh Huyền dẫn sách <em>Dịch vĩ Càn tạc độ</em>) cho rằng chữ 易 có ba nghĩa cùng lúc. Hiểu ba nghĩa này là hiểu thái độ đúng khi đọc Dịch.</p>
+        <div class="three">
+          <div><span class="brush bronze-text">變易</span><b>Biến dịch</b><span>Mọi thứ luôn thay đổi. Không quẻ nào đứng yên; mỗi hào đều có thể động.</span></div>
+          <div><span class="brush bronze-text">不易</span><b>Bất dịch</b><span>Trong thay đổi có quy luật không đổi: âm dương tiêu trưởng, cực thì phản.</span></div>
+          <div><span class="brush bronze-text">簡易</span><b>Giản dịch</b><span>Quy luật sâu nhất lại đơn giản: chỉ hai ký hiệu dựng nên toàn bộ hệ thống.</span></div>
+        </div>
+        <p>Một hệ thống tốt cũng vậy: có các thành phần thay đổi, có các hằng số, và có một mô hình đủ đơn giản để hiểu được.</p>
+
+        <h2 id="thai-cuc"><span class="mono">02 · Sinh thành</span>Từ Thái cực đến Bát quái</h2>
+        <blockquote class="cite"><span class="han">易有太極，是生兩儀，兩儀生四象，四象生八卦。</span><span class="src">Hệ Từ thượng, chương 11</span><span class="tr">Dịch có Thái cực, Thái cực sinh hai nghi, hai nghi sinh bốn tượng, bốn tượng sinh tám quẻ.</span></blockquote>
+        <p>Mỗi bước thêm một vạch lên trên, hoặc dương (liền) hoặc âm (đứt). Đây là phép nhân đôi: 1 → 2 → 4 → 8. Thêm ba bước nữa sẽ được 64 quẻ. Leibniz đã nhận ra cấu trúc nhị phân này từ thế kỷ 18.</p>
+        <figure class="figure"><div class="scroll-x">${treeSVG()}</div><figcaption>Đọc từ trên xuống: mỗi tầng thêm một hào. Bên trái là dương, bên phải là âm. Thứ tự tám quẻ ở hàng cuối là thứ tự Tiên thiên: Càn 1, Đoài 2, Ly 3, Chấn 4, Tốn 5, Khảm 6, Cấn 7, Khôn 8.</figcaption></figure>
+
+        <h2 id="bat-quai"><span class="mono">03 · Cấu kiện</span>Bát quái</h2>
+        <p>Tám quẻ đơn (quái) là tám cấu kiện cơ bản. Mỗi quái có một hình tượng tự nhiên, một tính chất, một vai trong gia đình và một hành.</p>
+        <div class="scroll-x"><table class="tbl">
+          <thead><tr><th>Hình</th><th>Quái</th><th>Tượng</th><th>Tính chất</th><th>Gia đình</th><th>Hành</th><th>Tiên thiên</th><th>Hậu thiên</th></tr></thead>
+          <tbody>${triRows}</tbody></table></div>
+        <p>Có hai cách xếp tám quái thành vòng tròn. <strong>Tiên thiên</strong> (gắn với Phục Hy) xếp các cặp đối nhau: Càn đối Khôn, Ly đối Khảm; nó mô tả cấu trúc. <strong>Hậu thiên</strong> (gắn với Văn Vương) xếp theo phương vị và mùa; nó mô tả sự vận hành. Theo truyền thống, phương Nam được vẽ ở trên. Bát quái thường được đúc trên lưng gương đồng cổ, như hình dưới đây.</p>
+        <figure class="figure">
+          <div class="seg" role="group" aria-label="Chọn đồ hình">
+            <button type="button" id="bg-tt" aria-pressed="false">Tiên thiên</button>
+            <button type="button" id="bg-ht" aria-pressed="true">Hậu thiên</button>
+          </div>
+          <div id="bagua" style="max-width:440px;margin:0 auto;width:100%"></div>
+          <figcaption id="bagua-cap"></figcaption>
+        </figure>
+
+        <h2 id="sau-hao"><span class="mono">04 · Kết cấu</span>Cấu trúc sáu hào</h2>
+        <p>Chồng hai quái lên nhau được một quẻ sáu hào. Quái dưới gọi là <strong>nội quái</strong> (bên trong, bản thân, nền móng), quái trên gọi là <strong>ngoại quái</strong> (bên ngoài, hoàn cảnh). Hào được đếm <strong>từ dưới lên</strong>, giống như đọc một công trình từ móng lên mái.</p>
+        <div class="scroll-x"><table class="tbl">
+          <thead><tr><th>Vị trí</th><th>Tên hào (dương / âm)</th><th>Trong công trình</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr><td>6 · Thượng</td><td><span class="han">上九 / 上六</span></td><td>Mái</td><td>Đã đi hết; dễ thành thái quá</td></tr>
+            <tr><td>5 · Ngũ</td><td><span class="han">九五 / 六五</span></td><td>Tầng chủ</td><td>Ngôi tôn, đắc trung của ngoại quái</td></tr>
+            <tr><td>4 · Tứ</td><td><span class="han">九四 / 六四</span></td><td>Tầng sát tầng chủ</td><td>Gần vua nên nhiều lo sợ</td></tr>
+            <tr><td>3 · Tam</td><td><span class="han">九三 / 六三</span></td><td>Tầng chuyển</td><td>Chỗ nối hai quái, nhiều nguy</td></tr>
+            <tr><td>2 · Nhị</td><td><span class="han">九二 / 六二</span></td><td>Thân dưới</td><td>Đắc trung của nội quái</td></tr>
+            <tr><td>1 · Sơ</td><td><span class="han">初九 / 初六</span></td><td>Móng</td><td>Còn ẩn, khó thấy</td></tr>
+          </tbody></table></div>
+        <blockquote class="cite"><span class="han">二與四同功而異位……二多譽，四多懼……三與五同功而異位，三多凶，五多功。</span><span class="src">Hệ Từ hạ, chương 9</span><span class="tr">Hào hai và hào bốn cùng tính âm mà khác vị: hào hai nhiều tiếng khen, hào bốn nhiều lo sợ. Hào ba và hào năm cùng tính dương mà khác vị: hào ba nhiều hung hiểm, hào năm nhiều công.</span></blockquote>
+        <h3>Bốn khái niệm để phân tích một quẻ</h3>
+        <ul>
+          <li><strong>Chính vị (đắc vị):</strong> hào dương ở vị lẻ (1, 3, 5), hào âm ở vị chẵn (2, 4, 6). Ngược lại là thất vị.</li>
+          <li><strong>Trung:</strong> hào 2 và hào 5 nằm giữa mỗi quái. Đắc trung thường tốt hơn đắc vị.</li>
+          <li><strong>Ứng:</strong> các cặp 1–4, 2–5, 3–6 ứng với nhau khi một âm một dương. Như hai đầu một thanh giằng: khác loại thì hút nhau.</li>
+          <li><strong>Quẻ liên hệ:</strong> <em>hỗ quái</em> lấy hào 2–3–4 làm quái dưới, 3–4–5 làm quái trên (cấu trúc ẩn bên trong); <em>quẻ thác</em> đổi mọi hào âm thành dương và ngược lại (mặt đối lập); <em>quẻ tổng</em> lật ngược quẻ (nhìn từ phía người kia).</li>
+        </ul>
+        <p>Trang chi tiết của mỗi quẻ trong phần <a href="#64-que">64 quẻ</a> đều tính sẵn bốn yếu tố này.</p>
+
+        <h2 id="ngu-hanh"><span class="mono">05 · Vật liệu</span>Ngũ hành</h2>
+        <p>Ngũ hành vốn là hệ thống riêng, về sau được ghép vào Dịch học qua Bát quái. Năm hành vận động theo hai vòng: <strong>tương sinh</strong> (nuôi nhau) và <strong>tương khắc</strong> (chế ước nhau). Một công trình bền vững cần cả hai: vật liệu bổ trợ cho nhau, và các chi tiết hạn chế biến dạng của nhau.</p>
+        <figure class="figure"><div style="max-width:420px;margin:0 auto;width:100%">${wuxingSVG()}</div>
+          <figcaption><strong style="color:var(--moss-hi)">Đường liền:</strong> tương sinh. Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim, Kim sinh Thủy, Thủy sinh Mộc. <strong style="color:#D27A62">Đường đứt:</strong> tương khắc. Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc.</figcaption></figure>
+
+        <h2 id="thu-tu"><span class="mono">06 · Trình tự</span>Thứ tự 64 quẻ</h2>
+        <p>Thứ tự quen dùng ngày nay là thứ tự Văn Vương, chia làm hai phần. <strong>Thượng kinh</strong> gồm 30 quẻ, từ Càn, Khôn (trời đất) đến Khảm, Ly (nước lửa): nói về đạo trời đất. <strong>Hạ kinh</strong> gồm 34 quẻ, từ Hàm, Hằng (cảm ứng và lâu bền, tức đạo vợ chồng) đến Ký Tế, Vị Tế: nói về việc người.</p>
+        <p>Các quẻ đi thành từng cặp. 56 quẻ ghép với quẻ tổng của mình (lật ngược), ví dụ Truân và Mông. 8 quẻ lật ngược vẫn y nguyên (Càn, Khôn, Di, Đại Quá, Khảm, Ly, Trung Phu, Tiểu Quá) nên ghép với quẻ thác. Sách <em>Tự Quái</em> giải thích vì sao quẻ này nối tiếp quẻ kia; quẻ cuối cùng là Vị Tế, "chưa xong", để chu trình mở lại.</p>
+
+        <h2 id="thap-duc"><span class="mono">07 · Tài liệu</span>Thập Dực: mười cánh</h2>
+        <p>Kinh Dịch gồm hai lớp. Lớp <strong>Kinh</strong> là quái từ và hào từ, hình thành khoảng đầu đời Chu. Lớp <strong>Truyện</strong> gồm mười thiên giải thích, gọi là Thập Dực (mười cánh), tương truyền do Khổng Tử và học trò soạn.</p>
+        <div class="scroll-x"><table class="tbl">
+          <thead><tr><th>Thiên</th><th>Nội dung</th></tr></thead>
+          <tbody>
+            <tr><td><span class="han">彖傳</span> Thoán truyện (thượng, hạ)</td><td>Giải thích quái từ, ý nghĩa toàn quẻ</td></tr>
+            <tr><td><span class="han">象傳</span> Tượng truyện (thượng, hạ)</td><td>Đại Tượng giải hình quẻ; Tiểu Tượng giải từng hào</td></tr>
+            <tr><td><span class="han">繫辭傳</span> Hệ Từ truyện (thượng, hạ)</td><td>Triết lý tổng quát của Dịch</td></tr>
+            <tr><td><span class="han">文言傳</span> Văn Ngôn truyện</td><td>Giảng riêng hai quẻ Càn và Khôn</td></tr>
+            <tr><td><span class="han">說卦傳</span> Thuyết Quái truyện</td><td>Ý nghĩa và hình tượng của Bát quái</td></tr>
+            <tr><td><span class="han">序卦傳</span> Tự Quái truyện</td><td>Lý do của thứ tự 64 quẻ</td></tr>
+            <tr><td><span class="han">雜卦傳</span> Tạp Quái truyện</td><td>Đối chiếu ý nghĩa các cặp quẻ</td></tr>
+          </tbody></table></div>
+        <p>Trên trang này, mỗi quẻ đi kèm <strong>quái từ</strong> (lớp Kinh) và <strong>Đại Tượng</strong> (từ Tượng truyện), viết dọc trên thẻ tre như sách xưa, đọc từ phải sang trái.</p>
+      </article>
+    </div>`;
+    const setBg = mode => {
+      document.getElementById('bagua').innerHTML = baguaSVG(mode);
+      document.getElementById('bg-tt').setAttribute('aria-pressed', mode === 'tt');
+      document.getElementById('bg-ht').setAttribute('aria-pressed', mode === 'ht');
+      document.getElementById('bagua-cap').textContent = mode === 'tt'
+        ? 'Tiên thiên: các cặp đối nhau nằm đối xứng qua tâm (Càn–Khôn, Đoài–Cấn, Ly–Khảm, Chấn–Tốn). Số dưới tên là số Tiên thiên. Nam ở trên.'
+        : 'Hậu thiên: tám quái theo phương vị và vòng mùa, bắt đầu từ Chấn ở phương Đông (mùa xuân). Nam ở trên, Đông ở bên trái.';
+    };
+    setBg('ht');
+    document.getElementById('bg-tt').onclick = () => setBg('tt');
+    document.getElementById('bg-ht').onclick = () => setBg('ht');
+    app.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => document.getElementById(b.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    setSheet('DG-I');
+  }
+
+  /* ---------- 64 quẻ ---------- */
+  let listMode = 'grid', listQuery = '';
+  try { listMode = localStorage.getItem('dg-mode') || 'grid'; } catch (e) {}
+
+  function view64() {
+    app.innerHTML = `
+    <div class="page-head" data-mark="卦"><div class="wrap">
+      <p class="eyebrow">Phần II · Tra cứu</p>
+      <h1>Sáu mươi bốn quẻ</h1>
+      <p>Xếp theo thứ tự Văn Vương, hoặc theo ma trận quái trên × quái dưới. Tìm theo số, tên Việt (có hoặc không dấu) hay chữ Hán.</p>
+    </div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap" style="padding-block:36px 72px">
+      <div class="tools">
+        <label class="search" for="q-search"><span class="mono" style="color:var(--moss-hi)" aria-hidden="true">Tìm</span><input id="q-search" type="search" placeholder="Ví dụ: khiem, 15, 謙, Thủy Hỏa" value="${esc(listQuery)}" autocomplete="off"></label>
+        <div class="seg" role="group" aria-label="Kiểu hiển thị">
+          <button type="button" id="m-grid" aria-pressed="${listMode === 'grid'}">Thứ tự Văn Vương</button>
+          <button type="button" id="m-matrix" aria-pressed="${listMode === 'matrix'}">Ma trận 8 × 8</button>
+        </div>
+      </div>
+      <div id="q-out"></div>
+    </div>`;
+    const out = document.getElementById('q-out'), inp = document.getElementById('q-search');
+    const draw = () => {
+      const qn = norm(listQuery.trim());
+      const match = q => !qn || String(q.n) === qn || pad(q.n) === qn || norm(q.name).includes(qn) || norm(q.ten).includes(qn) || q.zh.includes(listQuery.trim()) || norm(q.y).includes(qn);
+      if (listMode === 'grid') {
+        const items = QUE.filter(match);
+        out.innerHTML = items.length ? `<div class="grid64">${items.map(q => `
+          <a class="q" href="#que-${q.n}"><span class="num">${pad(q.n)}</span>${hexSVG(q.lines, { w: 52, bar: 5, gap: 4 })}<span class="brush">${q.zh}</span><span class="nm">${esc(q.name)}</span></a>`).join('')}</div>`
+          : `<p class="empty">Không có quẻ nào khớp với “${esc(listQuery)}”. Thử tìm theo số (1–64) hoặc tên không dấu.</p>`;
+      } else {
+        let h = `<div class="scroll-x"><table class="matrix"><thead><tr><th class="corner">Trên →<br>Dưới ↓</th>`;
+        ORDER_TT.forEach(k => h += `<th>${triSVG(k, { w: 26, bar: 4, gap: 3 })}<span class="han">${BQ[k].zh}</span> ${BQ[k].vi}</th>`);
+        h += '</tr></thead><tbody>';
+        ORDER_TT.forEach(lo => {
+          h += `<tr><th>${triSVG(lo, { w: 26, bar: 4, gap: 3 })}<span class="han">${BQ[lo].zh}</span> ${BQ[lo].vi}</th>`;
+          ORDER_TT.forEach(up => {
+            const q = byPair[up + '-' + lo], on = match(q);
+            h += `<td style="${on ? '' : 'opacity:.18'}"><a href="#que-${q.n}" aria-label="Quẻ ${q.n}, ${esc(q.name)}">${hexSVG(q.lines, { w: 30, bar: 3, gap: 3 })}<span class="brush">${q.zh}</span><small>${pad(q.n)}</small></a></td>`;
+          });
+          h += '</tr>';
+        });
+        out.innerHTML = h + '</tbody></table></div>';
+      }
+    };
+    inp.addEventListener('input', () => { listQuery = inp.value; draw(); });
+    const setMode = m => { listMode = m; try { localStorage.setItem('dg-mode', m); } catch (e) {}
+      document.getElementById('m-grid').setAttribute('aria-pressed', m === 'grid');
+      document.getElementById('m-matrix').setAttribute('aria-pressed', m === 'matrix'); draw(); };
+    document.getElementById('m-grid').onclick = () => setMode('grid');
+    document.getElementById('m-matrix').onclick = () => setMode('matrix');
+    draw();
+    setSheet('DG-II');
+  }
+
+  /* ---------- Chi tiết quẻ ---------- */
+  const POS_ZH = ['初','二','三','四','五','上'], POS_VI = ['Sơ','Nhị','Tam','Tứ','Ngũ','Thượng'];
+  function haoName(i, yang) {
+    const num = yang ? '九' : '六', numVi = yang ? 'Cửu' : 'Lục';
+    if (i === 0 || i === 5) return [POS_ZH[i] + num, POS_VI[i] + ' ' + numVi];
+    return [num + POS_ZH[i], numVi + ' ' + POS_VI[i]];
+  }
+  function relCard(label, lines) {
+    const q = byLines[lines.join('')];
+    return `<a href="#que-${q.n}">${hexSVG(q.lines, { w: 40, bar: 4, gap: 3 })}<span><small>${label}</small><b><span class="brush">${q.zh}</span> ${esc(q.name)}</b></span></a>`;
+  }
+
+  function viewQue(n) {
+    const q = QUE[n - 1];
+    if (!q) return viewHome();
+    const U = BQ[q.up], L = BQ[q.lo];
+    const row = i => {
+      const yang = q.lines[i] === 1, [zh, vi] = haoName(i, yang);
+      const dac = (i % 2 === 0) === yang;
+      const trung = i === 1 || i === 4;
+      return `<div class="hao"><span class="hn"><span class="brush">${zh}</span><span class="mono">${vi}</span></span>
+        <span class="bar" role="img" aria-label="${yang ? 'hào dương' : 'hào âm'}">${yang ? '<i></i>' : '<i></i><i></i>'}</span>
+        <span class="st">${dac ? '<b>đắc vị</b>' : '<s>thất vị</s>'}${trung ? '<br>đắc trung' : ''}</span></div>`;
+    };
+    const ungs = [[0,3],[1,4],[2,5]].map(([a,b]) => `<span>${a+1}–${b+1}: <b>${q.lines[a] !== q.lines[b] ? 'có ứng' : 'không ứng'}</b></span>`).join('');
+    const dacCount = q.lines.filter((v, i) => (i % 2 === 0) === (v === 1)).length;
+    const hu = [q.lines[1], q.lines[2], q.lines[3], q.lines[2], q.lines[3], q.lines[4]];
+    const thac = q.lines.map(v => 1 - v);
+    const tong = [...q.lines].reverse();
+    const prev = n > 1 ? QUE[n - 2] : null, next = n < 64 ? QUE[n] : null;
+
+    app.innerHTML = `
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow"><a href="#64-que">64 quẻ</a> · Quẻ ${pad(n)} · ${n <= 30 ? 'Thượng kinh' : 'Hạ kinh'}</p>
+      <div class="qhead" style="margin-top:20px">
+        ${hexSVG(q.lines, { w: 110, bar: 12, gap: 9 })}
+        <div>
+          <span class="brush bronze-text">${q.zh}</span>
+          <h1>${esc(q.name)}</h1>
+          <p class="sub">${esc(q.y)} · ${U.nghia} trên, ${L.nghia} dưới</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="qbody">
+        <div>
+          <div class="hao-chart">
+            <div class="arrow-col"><span>↑ đọc từ móng lên mái</span></div>
+            <div>
+              <div class="grp"><div class="rows">${row(5)}${row(4)}${row(3)}</div>
+                <div class="grp-label">Ngoại quái<span class="brush">${U.zh}</span><b>${U.vi} · ${U.tuong}</b></div></div>
+              <div class="grp"><div class="rows">${row(2)}${row(1)}${row(0)}</div>
+                <div class="grp-label">Nội quái<span class="brush">${L.zh}</span><b>${L.vi} · ${L.tuong}</b></div></div>
+            </div>
+            <div class="ung"><span>Đắc vị: <b>${dacCount}/6</b></span>${ungs}</div>
+          </div>
+          <div class="kv" style="margin-top:20px">
+            <div><span>Ngoại quái</span><b>${U.vi} ${U.zh}</b> · ${U.tinh}</div>
+            <div><span>Nội quái</span><b>${L.vi} ${L.zh}</b> · ${L.tinh}</div>
+            <div><span>Hành trên / dưới</span><b>${U.hanh} / ${L.hanh}</b></div>
+            <div><span>Phương Hậu thiên</span><b>${U.ht} / ${L.ht}</b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div><p class="lbl">Quái từ 卦辭</p>${slips(q.quai)}<p class="slip-note">${esc(q.quai)}</p></div>
+          <div><p class="lbl">Đại ý</p><p class="vi">${esc(q.daiY)}</p></div>
+          <div><p class="lbl">Đại Tượng 大象</p>${slips(q.tuong)}<p class="slip-note">${esc(q.tuong)}</p></div>
+          <div><p class="lbl">Ứng dụng</p><p class="vi">${esc(q.ung)}</p></div>
+        </div>
+      </div>
+      <div style="padding-bottom:40px">
+        <p class="eyebrow" style="margin-bottom:12px">Quẻ liên hệ</p>
+        <div class="rel">${relCard('Hỗ quái · cấu trúc ẩn', hu)}${relCard('Quẻ thác · mặt đối lập', thac)}${relCard('Quẻ tổng · lật ngược', tong)}</div>
+      </div>
+      <div class="pager">
+        ${prev ? `<a href="#que-${prev.n}">← ${pad(prev.n)} <span class="brush">${prev.zh}</span> ${esc(prev.name)}</a>` : '<span></span>'}
+        ${next ? `<a href="#que-${next.n}">${pad(next.n)} <span class="brush">${next.zh}</span> ${esc(next.name)} →</a>` : '<span></span>'}
+      </div>
+    </div>`;
+    setSheet('DG-Q' + pad(n));
+  }
+
+  /* ---------- Chiêm nghiệm ---------- */
+  function viewEssays() {
+    app.innerHTML = `
+    <div class="page-head" data-mark="觀"><div class="wrap">
+      <p class="eyebrow">Phần III · Chiêm nghiệm</p>
+      <h1>Ghi chép bên lề</h1>
+      <p>Kinh Dịch nhìn từ những việc rất đời thường: một bản vẽ, một bữa cơm, một quyết định chi tiêu, một lần dừng lại.</p>
+    </div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap" style="padding-block:24px 72px"><div class="posts">${BV.map(p => `
+      <a class="post" href="#bai-${p.slug}"><span class="brush">${esc(p.han)}</span>
+      <span><h3>${esc(p.title)}</h3><p>${esc(p.lead)}</p></span><span class="tag">${esc(p.tag)}</span></a>`).join('')}</div></div>`;
+    setSheet('DG-III');
+  }
+
+  /* ---------- Khổng – Lão ---------- */
+  function viewKhongLao() {
+    app.innerHTML = `
+    <div class="page-head" data-mark="道"><div class="wrap">
+      <p class="eyebrow">Phần IV · Khổng – Lão</p>
+      <h1>Khổng – Lão với Kinh Dịch</h1>
+      <p>${KL.length} bài viết về cách Khổng Tử, Lão Tử và những người kế thừa họ đọc Kinh Dịch. Mỗi bài dựa trên cổ văn gốc: Luận Ngữ, Đạo Đức Kinh, Hệ Từ, Sử Ký, bạch thư Mã Vương Đôi.</p>
+    </div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap" style="padding-block:24px 72px">
+      ${KL_GROUPS.map(([key, name, mark, desc]) => {
+        const items = KL.filter(p => p.group === key);
+        return `<section class="kl-group">
+          <div class="kl-head"><span class="brush bronze-text">${mark}</span><div><h2>${name}</h2><p>${desc}</p></div><span class="kl-count">${items.length} bài</span></div>
+          <div class="posts">${items.map(p => postRow(p, 'kl')).join('')}</div>
+        </section>`;
+      }).join('')}
+    </div>`;
+    setSheet('DG-IV');
+  }
+
+  /* Trang đọc một bài: dùng chung cho Chiêm nghiệm và Khổng – Lão */
+  function viewArticle(list, slug, prefix, back, backLabel, code) {
+    const i = list.findIndex(p => p.slug === slug);
+    if (i < 0) return false;
+    const p = list[i], nx = list[(i + 1) % list.length];
+    const words = p.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    const grp = p.group ? KL_GROUPS.find(g => g[0] === p.group) : null;
+    app.innerHTML = `
+    <div class="page-head" data-mark="${esc(p.han.charAt(0))}"><div class="wrap"><div class="ess-head">
+      <p class="eyebrow"><a href="#${back}">${backLabel}</a>${grp ? ' · ' + grp[1] : ''} · ${Math.max(1, Math.round(words / 200))} phút đọc</p>
+      <p class="brush bronze-text" style="margin-top:16px">${esc(p.han)}</p>
+      <h1 style="margin-top:4px">${esc(p.title)}</h1>
+      <p>${esc(p.lead)}</p>
+    </div></div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap"><article class="essay">${p.html}
+      <div class="pager" style="padding-bottom:0;margin-top:24px"><a href="#${back}">← Tất cả bài viết</a>${nx.slug !== p.slug ? `<a href="#${prefix}-${nx.slug}">${esc(nx.title)} →</a>` : ''}</div>
+    </article></div>`;
+    setSheet(code + pad(i + 1));
+    return true;
+  }
+  function viewEssay(slug) { if (!viewArticle(BV, slug, 'bai', 'chiem-nghiem', 'Chiêm nghiệm', 'DG-B')) viewEssays(); }
+
+  /* ---------- Điều hướng ---------- */
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let m, nav = 'home';
+    if (h === 'nen-tang') { viewBasics(); nav = 'nen-tang'; }
+    else if (h === '64-que') { view64(); nav = '64-que'; }
+    else if ((m = h.match(/^que-(\d{1,2})$/)) && +m[1] >= 1 && +m[1] <= 64) { viewQue(+m[1]); nav = '64-que'; }
+    else if (h === 'khong-lao') { viewKhongLao(); nav = 'khong-lao'; }
+    else if ((m = h.match(/^kl-([a-z0-9-]+)$/))) { if (!viewArticle(KL, m[1], 'kl', 'khong-lao', 'Khổng – Lão', 'DG-K')) viewKhongLao(); nav = 'khong-lao'; }
+    else if (h === 'chiem-nghiem') { viewEssays(); nav = 'chiem-nghiem'; }
+    else if ((m = h.match(/^bai-([a-z0-9-]+)$/))) { viewEssay(m[1]); nav = 'chiem-nghiem'; }
+    else viewHome();
+    document.querySelectorAll('nav.main a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  const d = new Date();
+  document.getElementById('sheet-date').textContent = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+  bronzeTexture();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => drawShell(document.getElementById('shell')), 200); });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
