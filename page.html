@@ -297,7 +297,19 @@ footer .leiwen{margin-bottom:40px}
 .titleblock b{font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .titleblock .seal{width:46px;height:46px;font-size:28px;flex:none}
 .titleblock .nm b{font-family:var(--f-display);font-size:25px;font-weight:700;display:block;color:var(--bronze-hi)}
-.foot-note{margin-top:14px;font-size:13px;color:var(--ink-soft)}
+.colophon{max-width:680px;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:8px 8px}
+.stamp{display:grid;place-items:center;width:64px;height:64px;padding:6px;border-radius:5px;background:var(--cinnabar);color:var(--on-cinnabar);font-family:var(--f-brush);font-weight:700;font-size:21px;line-height:1.05;writing-mode:vertical-rl;letter-spacing:.06em;transform:rotate(-5deg);box-shadow:inset 0 0 0 3px rgba(246,231,220,.22), 0 6px 16px rgba(0,0,0,.45);opacity:.92}
+.verse{font-size:clamp(40px,6vw,56px);letter-spacing:.16em;margin-top:26px;line-height:1.1}
+.verse-vi{color:var(--ink);font-family:var(--f-display);font-style:italic;font-size:21px;margin-top:10px}
+.verse-vi span{font-family:var(--f-body);font-style:normal;font-size:13px;color:var(--ink-soft)}
+.farewell{color:var(--ink-soft);font-size:15.5px;max-width:34em;margin-top:22px}
+.today-line{margin-top:18px;font-size:14.5px;color:var(--ink-soft);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(34,25,18,.6)}
+.today-line a{text-decoration:none;font-weight:600}
+.today-line .brush{font-size:17px}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);width:100%}
+.foot-nav a{color:var(--ink-soft);text-decoration:none;font-size:14px}
+.foot-nav a:hover{color:var(--bronze-hi)}
+.foot-note{margin-top:14px;font-size:12.5px;color:var(--ink-soft);opacity:.85}
 
 @media (max-width:900px){
   .hero .wrap,.about,.qbody,.today{grid-template-columns:1fr;gap:36px}
@@ -361,17 +373,16 @@ footer .leiwen{margin-bottom:40px}
 
 <footer>
   <div class="leiwen" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="titleblock" aria-label="Thông tin trang">
-      <div class="nm"><span class="seal" aria-hidden="true">易</span><span><span class="k">Danh xưng</span><b>Dịch Giản 易簡</b></span></div>
-      <div><span class="k">Hạng mục</span><b>Nghiên cứu Kinh Dịch</b></div>
-      <div><span class="k">Loại hồ sơ</span><b>Sổ tay học Dịch</b></div>
-      <div><span class="k">Tỷ lệ</span><b>1 : 64</b></div>
-      <div><span class="k">Thẻ số</span><b id="sheet-no">DG-00</b></div>
-      <div><span class="k">Ngày</span><b id="sheet-date"></b></div>
-      <div><span class="k">Nguồn cổ văn</span><b>Chu Dịch · Thập Dực</b></div>
-    </div>
-    <p class="foot-note">Cổ văn Chu Dịch là văn bản công cộng. Phần giảng giải, bài viết và hình vẽ thuộc về Dịch Giản.</p>
+  <div class="wrap colophon">
+    <span class="stamp" aria-hidden="true">易簡</span>
+    <p class="verse brush bronze-text">生生之謂易</p>
+    <p class="verse-vi">Sinh sôi không ngừng, ấy gọi là Dịch. <span>(Hệ Từ thượng, chương 5)</span></p>
+    <p class="farewell">Cảm ơn bạn đã ghé thư phòng nhỏ này. Mong mỗi lần ghé, bạn mang về một chữ để ngẫm trong ngày.</p>
+    <p class="today-line" id="foot-today"></p>
+    <nav class="foot-nav" aria-label="Chuyên mục">
+      <a href="#nen-tang">Nền tảng</a><a href="#64-que">64 quẻ</a><a href="#khong-lao">Khổng – Lão</a><a href="#chiem-nghiem">Chiêm nghiệm</a><a href="#thu-phong">Thư phòng</a>
+    </nav>
+    <p class="foot-note">Cổ văn là của chung người xưa để lại. Lời giảng, bài viết và hình vẽ do Dịch Giản soạn; nếu dùng lại, xin ghi nguồn.</p>
   </div>
 </footer>
 
@@ -434,7 +445,7 @@ footer .leiwen{margin-bottom:40px}
     const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
     return QUE[((day * 37) % 64 + 64) % 64];
   }
-  function setSheet(code) { document.getElementById('sheet-no').textContent = code; }
+  function setSheet() {}
 
   /* ---------- Nền đồng thau: vân gỉ xanh rêu, sinh bằng canvas ---------- */
   function bronzeTexture() {
@@ -1123,8 +1134,8 @@ footer .leiwen{margin-bottom:40px}
     document.querySelectorAll('nav.main a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  const d = new Date();
-  document.getElementById('sheet-date').textContent = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+  const tq = dailyQue();
+  document.getElementById('foot-today').innerHTML = `Quẻ để ngẫm hôm nay: <a href="#que-${tq.n}"><span class="brush">${tq.zh}</span> ${esc(tq.name)}</a>`;
   bronzeTexture();
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => drawShell(document.getElementById('shell')), 200); });
   window.addEventListener('hashchange', route);
