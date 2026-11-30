@@ -114,6 +114,23 @@ section.band{padding-block:72px}
 .today .right p{color:var(--ink-soft);font-size:15.5px}
 
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-top:3px solid var(--moss-hi);border-radius:var(--radius);background:rgba(34,25,18,.75);min-width:0}
+.step.later{border-top-color:var(--bronze-dk)}
+.step .tag{align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:var(--moss-deep);color:var(--moss-hi)}
+.step.later .tag{background:rgba(196,154,92,.12);color:var(--bronze)}
+.step .brush{font-size:34px;line-height:1.1}
+.step h3{font-size:26px}
+.step p{color:var(--ink-soft);font-size:15px}
+.step .go{all:unset;cursor:pointer;margin-top:auto;padding-top:6px;font-weight:600;font-size:14.5px;color:var(--bronze-hi);text-decoration:none}
+.step .go:hover{text-decoration:underline}
+.step .go:focus-visible{outline:2px solid var(--moss-hi)}
+.buddha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.book{background:rgba(26,19,13,.95);padding:22px 24px;display:grid;gap:6px;align-content:start}
+.book h3{font-size:24px;color:var(--bronze-hi)}
+.book .by{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss-hi)}
+.book p:last-child{color:var(--ink-soft);font-size:15.5px}
 .kl-group{padding-top:40px}
 .kl-group + .kl-group{margin-top:24px}
 .kl-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:12px}
@@ -295,7 +312,8 @@ footer .leiwen{margin-bottom:40px}
   .doc{grid-template-columns:1fr;gap:24px}
   .toc{position:static;display:flex;flex-wrap:wrap;gap:6px}
   .toc button{border:1px solid var(--line);border-radius:3px;padding:5px 10px;font-size:13.5px}
-  .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doors,.road{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .buddha{grid-template-columns:1fr}
   .rel{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -308,7 +326,7 @@ footer .leiwen{margin-bottom:40px}
   .post{grid-template-columns:minmax(0,1fr);gap:4px}
   .post .tag{order:-1}
   .post .brush{display:none}
-  .facts,.three,.doors{grid-template-columns:1fr}
+  .facts,.three,.doors,.road,.books{grid-template-columns:1fr}
   .kl-head{grid-template-columns:auto minmax(0,1fr);gap:16px}
   .kl-head .brush{font-size:48px}
   .kl-count{grid-column:2}
@@ -340,6 +358,7 @@ footer .leiwen{margin-bottom:40px}
       <a href="#64-que" data-nav="64-que">64 quẻ</a>
       <a href="#khong-lao" data-nav="khong-lao">Khổng – Lão</a>
       <a href="#chiem-nghiem" data-nav="chiem-nghiem">Chiêm nghiệm</a>
+      <a href="#thu-phong" data-nav="thu-phong">Thư phòng</a>
     </nav>
   </div>
 </header>
@@ -997,6 +1016,80 @@ footer .leiwen{margin-bottom:40px}
     setSheet('DG-IV');
   }
 
+  /* ---------- Thư phòng: lộ trình, Phật học, sách nên đọc ---------- */
+  function viewThuPhong() {
+    const steps = [
+      ['易經', 'Kinh Dịch', 'Đã có', 'Phần Nền tảng và đủ 64 quẻ, mỗi quẻ có cổ văn, lời giảng và phân tích hào.', '#nen-tang', 'Đọc Nền tảng'],
+      ['道德經', 'Lão Tử', 'Đã có', 'Tám bài về Đạo Đức Kinh và Kinh Dịch: nhu, tĩnh, trở về, biết đủ biết dừng.', '#khong-lao', 'Đọc các bài'],
+      ['論語', 'Khổng Tử', 'Đã có', 'Tám bài về Khổng Tử và Dịch, cùng bốn bài về nơi Nho và Đạo gặp nhau.', '#khong-lao', 'Đọc các bài'],
+      ['佛', 'Phật học', 'Đang soạn', 'Mới có phần sơ lược bên dưới, để đối chiếu với Dịch. Sẽ viết thêm khi đọc đủ sâu.', 'phat', 'Xem phần sơ lược']
+    ];
+    const compare = [
+      ['Biến dịch', 'Vô thường', 'Cả hai đều thấy mọi sự luôn đổi. Dịch tìm quy luật trong biến đổi (bất dịch) để thuận theo thời; Phật học thấy vô thường để buông chấp. Gần nhau ở cách nhìn, khác nhau ở chỗ đến.'],
+      ['Trung chính', 'Trung đạo', 'Dịch quý hào ở giữa và đúng vị; Phật dạy con đường giữa, không hưởng thụ quá mức, không khổ hạnh quá mức. Quẻ <a href="#que-60">Tiết</a> cũng cảnh báo tiết chế khắc khổ thì không bền.'],
+      ['Tri chỉ', 'Định', 'Quẻ <a href="#que-52">Cấn</a> dạy dừng đúng lúc, giữ tâm không vượt khỏi vị trí của mình; thiền định của Phật học cũng bắt đầu từ chỗ biết dừng.'],
+      ['Tổn', 'Diệt tham, sân', 'Đại Tượng quẻ <a href="#que-41">Tổn</a> nói 「懲忿窒欲」, răn giận và ngăn ham muốn, rất gần với việc buông tham và sân trong Phật học.']
+    ];
+    const books = [
+      ['Kinh Dịch, Đạo của người quân tử', 'Nguyễn Hiến Lê', 'Đọc Dịch như một triết lý sống: vũ trụ quan, nhân sinh quan và cách xử thế. Tác giả chú trọng phần triết lý hơn phần bói toán, nên dễ vào cho người mới.'],
+      ['Dịch học tinh hoa và Chu Dịch huyền giải', 'Thu Giang Nguyễn Duy Cần', 'Giải thích âm dương, tứ tượng, Hà Đồ, Lạc Thư, và đem Dịch ứng dụng vào việc nhìn đời. Đọc để thấy Dịch là tư tưởng về biến đổi, không chỉ là sách xem quẻ.'],
+      ['Kinh Dịch', 'Ngô Tất Tố', 'Bản dịch kèm chú giải theo truyền thống Trình Di và Chu Hy, đi từng quẻ, từng hào. Nên đọc chậm và đối chiếu với các bản khác.'],
+      ['Quốc văn Chu Dịch diễn giải', 'Sào Nam Phan Bội Châu', 'Bản diễn giải bằng quốc ngữ của một nhà Nho lớn, viết trong những năm sống ở Huế, mang giọng của một người yêu nước đọc Dịch.']
+    ];
+    app.innerHTML = `
+    <div class="page-head" data-mark="書"><div class="wrap">
+      <p class="eyebrow">Phần V · Thư phòng</p>
+      <h1>Thư phòng</h1>
+      <p>Lộ trình học của Dịch Giản, một góc mở sang Phật học để đối chiếu với Dịch, và những cuốn sách nên đọc bên cạnh trang này.</p>
+    </div></div>
+    <div class="leiwen" aria-hidden="true"></div>
+    <div class="wrap" style="padding-block:48px 72px;display:grid;gap:64px">
+      <section>
+        <div class="sec-head"><h2>Lộ trình học</h2><p>Từ Kinh Dịch, đi sang hai dòng tư tưởng lớn đã đọc Dịch, rồi mở rộng sang Phật học.</p></div>
+        <div class="road">${steps.map(([han, name, tag, desc, href, go]) => `
+          <article class="step${tag === 'Đang soạn' ? ' later' : ''}">
+            <span class="tag">${tag}</span>
+            <span class="brush bronze-text">${han}</span>
+            <h3>${name}</h3>
+            <p>${desc}</p>
+            ${href.startsWith('#') ? `<a class="go" href="${href}">${go} →</a>` : `<button type="button" class="go" data-goto="${href}">${go} ↓</button>`}
+          </article>`).join('')}
+        </div>
+      </section>
+
+      <section id="phat" style="scroll-margin-top:110px">
+        <div class="sec-head"><h2>Phật học, đối chiếu với Dịch</h2><p>Phần này mới là bản đồ sơ lược, ghi những điều cơ bản nhất để đặt cạnh Kinh Dịch. Sẽ viết lại kỹ hơn khi đọc đủ sâu.</p></div>
+        <div class="buddha">
+          <div class="prose" style="max-width:none">
+            <ul>
+              <li><strong>Phật</strong> là người đã giác ngộ. Người khai sáng Phật giáo là Thích Ca Mâu Ni (Siddhartha Gautama), sống ở miền Bắc Ấn Độ khoảng thế kỷ VI đến V trước Công nguyên; năm tháng chính xác còn được bàn luận.</li>
+              <li><strong>Tứ Diệu Đế</strong> là bốn sự thật: có khổ, khổ có nguyên nhân, khổ có thể chấm dứt, và có con đường để chấm dứt khổ.</li>
+              <li><strong>Bát Chánh Đạo</strong> là con đường ấy: chánh kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm, chánh định.</li>
+              <li><strong>Ba dấu ấn</strong> thường được nêu của mọi sự: vô thường (mọi thứ đều đổi), khổ, và vô ngã (không có một cái ta cố định).</li>
+              <li><strong>Trung đạo</strong> là con đường giữa, không rơi vào hưởng thụ quá mức, cũng không khổ hạnh quá mức.</li>
+            </ul>
+          </div>
+          <blockquote class="cite" style="align-self:start"><span class="han">諸行無常，是生滅法；生滅滅已，寂滅為樂。</span>
+            <span class="src">Kinh Niết Bàn · bài kệ Tuyết Sơn</span>
+            <span class="tr">Mọi pháp hữu vi đều vô thường, là pháp sinh diệt; sinh diệt đã dứt, tịch diệt là vui.</span></blockquote>
+        </div>
+        <div class="scroll-x" style="margin-top:24px"><table class="tbl">
+          <thead><tr><th>Kinh Dịch</th><th>Phật học</th><th>Chỗ gặp nhau, chỗ khác nhau</th></tr></thead>
+          <tbody>${compare.map(([a, b, c]) => `<tr><td><strong style="color:var(--bronze-hi)">${a}</strong></td><td><strong style="color:var(--moss-hi)">${b}</strong></td><td>${c}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>Sách nên đọc</h2><p>Bốn bản tiếng Việt kinh điển về Kinh Dịch. Dịch Giản không đăng lại nội dung các sách này; hãy tìm đọc bản in.</p></div>
+        <div class="books">${books.map(([t, a, d]) => `
+          <article class="book"><h3>${t}</h3><p class="by">${a}</p><p>${d}</p></article>`).join('')}
+        </div>
+      </section>
+    </div>`;
+    app.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => document.getElementById(b.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    setSheet('DG-V');
+  }
+
   /* Trang đọc một bài: dùng chung cho Chiêm nghiệm và Khổng – Lão */
   function viewArticle(list, slug, prefix, back, backLabel, code) {
     const i = list.findIndex(p => p.slug === slug);
@@ -1030,6 +1123,7 @@ footer .leiwen{margin-bottom:40px}
     else if (h === 'khong-lao') { viewKhongLao(); nav = 'khong-lao'; }
     else if ((m = h.match(/^kl-([a-z0-9-]+)$/))) { if (!viewArticle(KL, m[1], 'kl', 'khong-lao', 'Khổng – Lão', 'DG-K')) viewKhongLao(); nav = 'khong-lao'; }
     else if (h === 'chiem-nghiem') { viewEssays(); nav = 'chiem-nghiem'; }
+    else if (h === 'thu-phong' || h === 'phat') { viewThuPhong(); nav = 'thu-phong'; if (h === 'phat') { window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('phat').scrollIntoView(); document.querySelectorAll('nav.main a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); return; } }
     else if ((m = h.match(/^bai-([a-z0-9-]+)$/))) { viewEssay(m[1]); nav = 'chiem-nghiem'; }
     else viewHome();
     document.querySelectorAll('nav.main a').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
